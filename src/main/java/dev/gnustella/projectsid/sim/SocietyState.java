@@ -157,6 +157,6 @@ public final class SocietyState {
     }
 
     public static String defaultConstitution() {
-        return "A aldeia compartilha recursos e começa com imposto de 20%.";
+        return "The village shares resources and starts with a 20% tax.";
     }
 }

@@ -98,7 +98,7 @@ public final class GovernanceProposal {
 
     private static String sanitizeTitle(String rawTitle) {
         if (rawTitle == null || rawTitle.isBlank()) {
-            return "Alteração da taxa de contribuição comunitária";
+            return "Change the community contribution rate";
         }
         String normalized = rawTitle.trim().replaceAll("\\s+", " ");
         return normalized.substring(0, Math.min(MAX_TITLE_LENGTH, normalized.length()));

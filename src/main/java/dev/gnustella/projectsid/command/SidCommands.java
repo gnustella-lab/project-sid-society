@@ -104,22 +104,22 @@ public final class SidCommands {
 
     private static int list(CommandSourceStack source) {
         SocietyState state = data(source).state();
-        source.sendSuccess(() -> Component.literal("[Project Sid] agentes registrados: " + state.agents().size()), false);
+        source.sendSuccess(() -> Component.literal("[Project Sid] registered agents: " + state.agents().size()), false);
         int shown = 0;
         for (AgentProfile profile : state.profiles()) {
             if (shown++ >= 20) {
-                source.sendSuccess(() -> Component.literal("... e mais agentes"), false);
+                source.sendSuccess(() -> Component.literal("... and more agents"), false);
                 break;
             }
             source.sendSuccess(() -> Component.literal("• " + profile.name() + " | "
-                    + profile.role().displayName() + " | relações=" + profile.relationships().size()
-                    + " | contribuição=" + profile.contribution()), false);
+                    + profile.role().displayName() + " | relationships=" + profile.relationships().size()
+                    + " | contribution=" + profile.contribution()), false);
         }
         return 1;
     }
 
     private static int constitution(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal("[Project Sid] Constituição: "
+        source.sendSuccess(() -> Component.literal("[Project Sid] Constitution: "
                 + data(source).state().constitution()), false);
         return 1;
     }
@@ -128,12 +128,12 @@ public final class SidCommands {
         SocietyState state = data(source).state();
         GovernanceProposal proposal = state.activeProposal().orElse(null);
         if (proposal == null) {
-            source.sendSuccess(() -> Component.literal("[Project Sid] nenhuma proposta ativa."), false);
+            source.sendSuccess(() -> Component.literal("[Project Sid] no active proposal."), false);
             return 1;
         }
-        source.sendSuccess(() -> Component.literal("[Project Sid] proposta #" + proposal.id() + ": "
-                + proposal.title() + " | votos a favor=" + proposal.votesFor()
-                + " | contra=" + proposal.votesAgainst() + " | eleitores=" + state.agents().size()), false);
+        source.sendSuccess(() -> Component.literal("[Project Sid] proposal #" + proposal.id() + ": "
+                + proposal.title() + " | votes for=" + proposal.votesFor()
+                + " | against=" + proposal.votesAgainst() + " | electorate=" + state.agents().size()), false);
         return 1;
     }
 
@@ -141,24 +141,24 @@ public final class SidCommands {
         SidSavedData data = data(source);
         data.state().setRunning(running);
         data.setDirty();
-        source.sendSuccess(() -> Component.literal("[Project Sid] sociedade "
-                + (running ? "iniciada" : "pausada") + "."), true);
+        source.sendSuccess(() -> Component.literal("[Project Sid] society "
+                + (running ? "started" : "paused") + "."), true);
         return 1;
     }
 
     private static int seed(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
-            source.sendFailure(Component.literal("Este comando precisa ser executado por um jogador."));
+            source.sendFailure(Component.literal("This command must be run by a player."));
             return 0;
         }
         ServerLevel level = player.serverLevel();
         if (level.dimension() != Level.OVERWORLD) {
-            source.sendFailure(Component.literal("A sociedade global usa o Overworld. Execute /sid seed lá."));
+            source.sendFailure(Component.literal("The global society uses the Overworld. Run /sid seed there."));
             return 0;
         }
         if (!SidSavedData.get(level).state().agents().isEmpty()) {
-            source.sendFailure(Component.literal("A sociedade já foi semeada; use /sid clear antes de semear novamente."));
+            source.sendFailure(Component.literal("The society has already been seeded; use /sid clear before seeding again."));
             return 0;
         }
         BlockPos origin = player.blockPosition();
@@ -166,7 +166,7 @@ public final class SidCommands {
                 {"Mara", "FARMER", "crops animals community"},
                 {"Oren", "MINER", "ore caves mining"},
                 {"Bia", "BUILDER", "construction bridges"},
-                {"Téo", "TRADER", "market trade social"},
+                {"Teo", "TRADER", "market trade social"},
                 {"Nina", "GUARD", "protect defend"},
                 {"Kai", "EXPLORER", "curious map territory"},
                 {"Lia", "PRIEST", "faith religion"},
@@ -185,18 +185,18 @@ public final class SidCommands {
         SidSavedData.get(level).setDirty();
         int count = spawned;
         source.sendSuccess(() -> Component.literal("[Project Sid] " + count
-                + " agentes semeados. A sociedade já está ativa."), true);
+                + " agents seeded. The society is now active."), true);
         return spawned;
     }
 
     private static int spawn(CommandSourceStack source, String name, String roleName) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
-            source.sendFailure(Component.literal("Este comando precisa ser executado por um jogador."));
+            source.sendFailure(Component.literal("This command must be run by a player."));
             return 0;
         }
         if (player.serverLevel().dimension() != Level.OVERWORLD) {
-            source.sendFailure(Component.literal("A sociedade global usa o Overworld. Execute /sid spawn lá."));
+            source.sendFailure(Component.literal("The global society uses the Overworld. Run /sid spawn there."));
             return 0;
         }
         Role role = roleName == null ? null : Role.fromName(roleName);
@@ -204,10 +204,10 @@ public final class SidCommands {
                         role == null ? "curious and social" : role.defaultGoal(), role)
                 .map(profile -> {
                     source.sendSuccess(() -> Component.literal("[Project Sid] " + profile.name()
-                            + " nasceu como " + profile.role().displayName() + "."), true);
+                            + " was spawned as a " + profile.role().displayName() + "."), true);
                     return 1;
                 }).orElseGet(() -> {
-                    source.sendFailure(Component.literal("Não foi possível criar o agente."));
+                    source.sendFailure(Component.literal("Could not create the agent."));
                     return 0;
                 });
     }
@@ -216,7 +216,7 @@ public final class SidCommands {
         SidSavedData data = data(source);
         SocietyEngine.setTaxRate(data.state(), rate);
         data.setDirty();
-        source.sendSuccess(() -> Component.literal("[Project Sid] imposto alterado para "
+        source.sendSuccess(() -> Component.literal("[Project Sid] tax changed to "
                 + data.state().taxRate() + "%."), true);
         return 1;
     }
@@ -228,19 +228,19 @@ public final class SidCommands {
                 .findFirst()
                 .orElseGet(() -> data.state().profiles().stream().findFirst().orElse(null));
         if (proposer == null) {
-            source.sendFailure(Component.literal("Não há agentes registrados para propor uma lei."));
+            source.sendFailure(Component.literal("No registered agents can propose a law."));
             return 0;
         }
         return SocietyEngine.proposeTaxChange(data.state(), proposer.id(), rate, data.state().ticks())
                 .map(proposal -> {
                     data.setDirty();
                     source.sendSuccess(() -> Component.literal("[Project Sid] " + proposer.name()
-                            + " propôs imposto de " + proposal.proposedTaxRate()
-                            + "%. Os agentes votarão na próxima assembleia."), true);
+                            + " proposed a " + proposal.proposedTaxRate()
+                            + "% tax. Agents will vote at the next assembly."), true);
                     return 1;
                 })
                 .orElseGet(() -> {
-                    source.sendFailure(Component.literal("Já existe uma proposta ativa ou a sociedade não pode votar."));
+                    source.sendFailure(Component.literal("An active proposal already exists or the society cannot vote."));
                     return 0;
                 });
     }
@@ -249,7 +249,7 @@ public final class SidCommands {
         SidSavedData data = data(source);
         SocietyEngine.recordMeme(data.state(), topic);
         data.setDirty();
-        source.sendSuccess(() -> Component.literal("[Project Sid] meme registrado: " + topic), true);
+        source.sendSuccess(() -> Component.literal("[Project Sid] meme recorded: " + topic), true);
         return 1;
     }
 
@@ -259,19 +259,19 @@ public final class SidCommands {
                 .filter(agent -> agent.name().equalsIgnoreCase(name))
                 .findFirst().orElse(null);
         if (profile == null || !SocietyEngine.exposeToReligion(data.state(), profile.id())) {
-            source.sendFailure(Component.literal("Agente não encontrado ou já convertido."));
+            source.sendFailure(Component.literal("Agent not found or already converted."));
             return 0;
         }
         data.setDirty();
         source.sendSuccess(() -> Component.literal("[Project Sid] " + profile.name()
-                + " aceitou a fé do Espaguete."), true);
+                + " accepted the Spaghetti faith."), true);
         return 1;
     }
 
     private static int clear(CommandSourceStack source) {
         int removed = SidAgentManager.removeAllAgents(source.getServer().overworld());
         source.sendSuccess(() -> Component.literal("[Project Sid] " + removed
-                + " agentes removidos e a sociedade foi limpa."), true);
+                + " agents removed and the society was cleared."), true);
         return removed;
     }
 

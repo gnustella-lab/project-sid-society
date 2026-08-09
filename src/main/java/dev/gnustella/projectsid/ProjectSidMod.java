@@ -20,6 +20,6 @@ public final class ProjectSidMod {
         context.registerConfig(ModConfig.Type.COMMON, SidConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(SidCommands.class);
         MinecraftForge.EVENT_BUS.register(SidAgentManager.class);
-        LOGGER.info("Project Sid Society carregado: agentes multiagente disponíveis");
+        LOGGER.info("Project Sid Society loaded: multi-agent villagers are available");
     }
 }

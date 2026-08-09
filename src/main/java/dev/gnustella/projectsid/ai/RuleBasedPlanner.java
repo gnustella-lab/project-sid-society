@@ -9,14 +9,14 @@ public final class RuleBasedPlanner implements SidPlanner {
     public CompletableFuture<AgentPlan> plan(AgentSnapshot snapshot) {
         Role role = Role.fromName(snapshot.role());
         String speech = switch (role) {
-            case FARMER -> "Vou cuidar das colheitas para a aldeia.";
-            case MINER -> "Vou procurar minério e trazer recursos.";
-            case BUILDER -> "Vou melhorar a infraestrutura comum.";
-            case TRADER -> "Vou aproximar os moradores e facilitar trocas.";
-            case GUARD -> "Vou observar os arredores e proteger a comunidade.";
-            case EXPLORER -> "Vou mapear o território e voltar com descobertas.";
-            case PRIEST -> "Vou compartilhar uma história sobre a fé do Espaguete.";
-            case ORGANIZER -> "Vou convocar uma assembleia para discutir a lei.";
+            case FARMER -> "I will care for the village crops.";
+            case MINER -> "I will search for ore and bring back resources.";
+            case BUILDER -> "I will improve the shared infrastructure.";
+            case TRADER -> "I will connect villagers and facilitate trades.";
+            case GUARD -> "I will watch the surroundings and protect the community.";
+            case EXPLORER -> "I will map the territory and return with discoveries.";
+            case PRIEST -> "I will share a story about the Spaghetti faith.";
+            case ORGANIZER -> "I will call an assembly to discuss the law.";
         };
         String meme = switch (role) {
             case FARMER -> "harvest";

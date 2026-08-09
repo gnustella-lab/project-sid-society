@@ -46,21 +46,21 @@ public final class OpenAiCompatiblePlanner implements SidPlanner {
                         return parsePlan(response.body(), fallback);
                     })
                     .exceptionally(error -> {
-                        ProjectSidMod.LOGGER.debug("Planejador remoto indisponível, usando fallback: {}",
+                        ProjectSidMod.LOGGER.debug("Remote planner unavailable, using fallback: {}",
                                 error.getMessage());
                         return fallback;
                     });
         } catch (RuntimeException invalidRequest) {
-            ProjectSidMod.LOGGER.debug("Configuração LLM inválida, usando fallback: {}", invalidRequest.getMessage());
+            ProjectSidMod.LOGGER.debug("Invalid LLM configuration, using fallback: {}", invalidRequest.getMessage());
             return CompletableFuture.completedFuture(fallback);
         }
     }
 
     private static String requestBody(AgentSnapshot snapshot, String model) {
-        String system = "Você é um aldeão autônomo em uma sociedade persistente no Minecraft. "
-                + "Escolha uma ação cooperativa e curta. Não escreva raciocínio privado. "
-                + "Responda exatamente em linhas ROLE=, GOAL=, SAY=, MEME= e PREACH=. "
-                + "ROLE deve ser FARMER, MINER, BUILDER, TRADER, GUARD, EXPLORER, PRIEST ou ORGANIZER.";
+        String system = "You are an autonomous villager in a persistent Minecraft society. "
+                + "Choose one short cooperative action. Do not write private reasoning. "
+                + "Respond exactly using lines ROLE=, GOAL=, SAY=, MEME=, and PREACH=. "
+                + "ROLE must be FARMER, MINER, BUILDER, TRADER, GUARD, EXPLORER, PRIEST, or ORGANIZER.";
         String user = "name=" + snapshot.name() + "\n"
                 + "personality=" + snapshot.personality() + "\n"
                 + "current_role=" + snapshot.role() + "\n"

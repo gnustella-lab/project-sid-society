@@ -1,35 +1,35 @@
 # Project Sid Society
 
-**Versão atual:** 0.2.1
+**Current version:** 0.2.1
 
-MVP jogável inspirado no Project Sid, implementado em **Minecraft 1.20.1 + Forge 47.4.22 + Java 17**.
+A playable MVP inspired by Project Sid, built for **Minecraft 1.20.1 + Forge 47.4.22 + Java 17**.
 
-O mod transforma aldeões vanilla em agentes persistentes de uma pequena sociedade. Ele não tenta reproduzir a escala de 500 ou 1.000 agentes do artigo original. O objetivo da versão 0.2.1 é manter um laboratório pequeno, observável e testável dentro do Minecraft, com assembleia autônoma para propostas de imposto e hardening de persistência e execução.
+This mod turns vanilla villagers into persistent agents in a small society. It does not attempt to reproduce the original project's scale of 500 or 1,000 agents. Version 0.2.1 focuses on a small, observable, testable laboratory inside Minecraft, with autonomous tax proposals and hardened persistence and server execution.
 
-## O que já funciona
+## What already works
 
-- agentes persistentes registrados por UUID no `SavedData` do mundo;
-- nomes, personalidades, objetivos e papéis sociais;
-- papéis de fazendeiro, minerador, construtor, comerciante, guardião, explorador, sacerdote e organizador;
-- seleção de papel por traços da personalidade, com fallback determinístico;
-- decisões periódicas no `ServerTickEvent`;
-- navegação pelo mundo;
-- colheita de plantações maduras;
-- mineração simples de carvão e ferro próximos;
-- construção de tochas;
-- relações positivas entre agentes próximos;
-- imposto virtual e tesouro comunitário;
-- propostas autônomas de alteração do imposto;
-- votação determinística por maioria entre os agentes;
-- constituição persistente, modificável pelo servidor;
-- memes culturais persistentes;
-- religião do Espaguete e conversões entre agentes;
-- comunicação de eventos importantes no chat;
-- planejador LLM OpenAI-compatible opcional e assíncrono;
-- fallback local que funciona sem API, sem token e sem internet;
-- 13 testes JUnit do núcleo social e 3 GameTests Forge.
+- Persistent agents registered by UUID in the world's `SavedData`.
+- Names, personalities, goals, and social roles.
+- Farmer, miner, builder, trader, guard, explorer, priest, and organizer roles.
+- Personality-based role selection with a deterministic fallback.
+- Periodic decisions in `ServerTickEvent`.
+- World navigation.
+- Harvesting mature crops.
+- Simple nearby coal and iron mining.
+- Torch construction.
+- Positive relationships between nearby agents.
+- Virtual taxation and a shared community treasury.
+- Autonomous tax-change proposals.
+- Deterministic majority voting among agents.
+- A persistent constitution that operators can modify.
+- Persistent cultural memes.
+- Fictional Spaghetti faith and agent conversions.
+- Important event broadcasts in chat.
+- Optional asynchronous OpenAI-compatible LLM planner.
+- A local fallback that works without an API, token, or internet connection.
+- 13 JUnit tests for the social core and 3 Forge GameTests.
 
-## Como compilar
+## Building
 
 ```bash
 cd /home/mello/project-sid-mod
@@ -37,29 +37,29 @@ cd /home/mello/project-sid-mod
 ./gradlew build
 ```
 
-O artefato fica em:
+The artifact is written to:
 
 ```text
 build/libs/projectsid-0.2.1.jar
 ```
 
-Para testar com o cliente de desenvolvimento:
+To test with the development client:
 
 ```bash
 ./gradlew runClient
 ```
 
-Para executar os GameTests Forge:
+To run the Forge GameTests:
 
 ```bash
 ./gradlew runGameTestServer
 ```
 
-## Uso no jogo
+## In-game usage
 
-Instale o Forge 1.20.1 no cliente ou servidor e copie o jar para a pasta `mods`.
+Install Forge 1.20.1 on the client or server and copy the jar to the `mods` folder.
 
-Depois, com permissão de operador:
+Then, with operator permission:
 
 ```text
 /sid seed
@@ -70,35 +70,35 @@ Depois, com permissão de operador:
 /sid governance
 ```
 
-Comandos administrativos adicionais:
+Additional administrative commands:
 
 ```text
 /sid spawn Ada MINER
 /sid tax set 10
 /sid propose tax 25
-/sid meme festival da colheita
+/sid meme harvest festival
 /sid convert Ada
 /sid stop
 /sid clear
 ```
 
-`/sid seed` cria uma aldeia inicial com oito agentes, um de cada papel principal, e já inicia a sociedade. O estado social é global e autoritativo no Overworld. O comando não duplica uma sociedade já semeada, sendo necessário usar `/sid clear` antes de uma nova semeadura. Os aldeões exibem o formato:
+`/sid seed` creates an initial village with eight agents, one for each main role, and starts the society. Social state is global and authoritative in the Overworld. The command does not duplicate an already seeded society, so `/sid clear` is required before seeding again. Villagers use the following name format:
 
 ```text
-Nome | Papel
+Name | Role
 ```
 
-A simulação toma uma decisão a cada 100 ticks, aproximadamente cinco segundos. A cada 600 ticks, aproximadamente 30 segundos, agentes organizadores podem propor uma alteração do imposto com base no tesouro comunitário. Os demais agentes votam de forma determinística de acordo com seus papéis, e uma maioria estrita aprova ou rejeita a proposta. O imposto ainda é virtual nesta versão, calculado sobre uma base conceitual de 100 unidades por agente, sem saldo ou mercado baseado em inventário. O tesouro, as propostas ativas e os votos são salvos no mundo; saves legados e schemas futuros recebem tratamento seguro.
+The simulation makes a decision every 100 ticks, approximately every five seconds. Every 600 ticks, approximately every 30 seconds, organizers can propose a tax change based on the shared treasury. Other agents vote deterministically according to their roles, and a strict majority approves or rejects the proposal. Taxation is still virtual in this version, calculated from a conceptual base of 100 units per agent, without persistent balances or an inventory-based market. The treasury, active proposals, and votes are saved to the world; legacy saves and future schemas receive safe handling.
 
-## Planejador LLM opcional
+## Optional LLM planner
 
-Por padrão, o mod usa o fallback determinístico e não faz requisições externas. Para ativar o planejador remoto, edite o arquivo gerado em:
+By default, the mod uses the deterministic fallback and makes no external requests. To enable the remote planner, edit the generated file:
 
 ```text
 config/projectsid-common.toml
 ```
 
-Altere:
+Change it to:
 
 ```toml
 [llm]
@@ -108,9 +108,9 @@ model = "llama3.1:8b"
 timeoutMs = 5000
 ```
 
-O endpoint precisa aceitar o formato `/v1/chat/completions`. O token, se necessário, é lido somente da variável de ambiente `SID_API_KEY`. Ele não é salvo no repositório, no arquivo de configuração ou no mundo.
+The endpoint must accept the `/v1/chat/completions` format. If a token is required, it is read only from the `SID_API_KEY` environment variable. It is not saved in the repository, configuration file, or world.
 
-O planejador solicita apenas uma decisão estruturada:
+The planner requests only a structured decision:
 
 ```text
 ROLE=...
@@ -120,9 +120,9 @@ MEME=...
 PREACH=true|false
 ```
 
-As respostas chegam fora do thread do servidor e só são aplicadas no próximo tick. Há limite de 32 requisições pendentes para evitar que uma sociedade grande bloqueie ou sobrecarregue o servidor.
+Responses arrive outside the server thread and are applied on the next tick. The planner limits pending requests to 32 so that a larger society cannot block or overload the server.
 
-## Arquitetura
+## Architecture
 
 ```text
 Forge ServerTickEvent
@@ -130,30 +130,30 @@ Forge ServerTickEvent
         v
 SidAgentManager
         |
-        +-- percepção limitada do mundo
-        +-- decisões e ações por papel
-        +-- relações e cultura
-        +-- imposto e tesouro
-        +-- assembleias, propostas e votação
-        +-- planejador local ou LLM remoto
+        +-- limited world perception
+        +-- role-based decisions and actions
+        +-- relationships and culture
+        +-- taxation and treasury
+        +-- assemblies, proposals, and voting
+        +-- local or remote planner
         |
         v
 SidSavedData -> SocietyState -> AgentProfile
 ```
 
-O núcleo em `dev.gnustella.projectsid.sim` não depende de classes Minecraft. Isso permite testar regras como imposto, papéis, memes e conversão com JUnit. A camada `world` faz a ponte entre essas regras e aldeões, blocos, navegação e persistência NBT.
+The core in `dev.gnustella.projectsid.sim` does not depend on Minecraft classes. This makes it possible to test taxation, roles, memes, and conversion rules with JUnit. The `world` layer connects those rules to villagers, blocks, navigation, and NBT persistence.
 
-## Limitações conhecidas
+## Known limitations
 
-Este é um MVP, não uma reprodução integral do Project Sid.
+This is an MVP, not a complete reproduction of Project Sid.
 
-- aldeões vanilla são usados como corpo dos agentes, não existe ainda uma entidade customizada;
-- percepção é limitada a blocos e entidades próximos, sem visão multimodal;
-- comércio ainda é representado por eventos virtuais, não por uma economia com inventários, saldos e preços;
-- propostas de imposto e votos são autônomos, mas a constituição textual ainda é derivada da taxa aprovada;
-- o planejador LLM não mantém uma janela longa de conversa por enquanto;
-- não há interface gráfica para observar memória e relações;
-- a escala recomendada para esta versão é de poucos agentes ou uma aldeia pequena;
-- comportamento emergente não é garantido e deve ser medido nos logs e no estado salvo.
+- Vanilla villagers are used as agent bodies; there is no custom entity yet.
+- Perception is limited to nearby blocks and entities, with no multimodal vision.
+- Trade is represented by virtual events, not an economy with inventories, balances, and prices.
+- Tax proposals and votes are autonomous, but the textual constitution is still derived from the approved tax rate.
+- The LLM planner does not maintain a long conversation window yet.
+- There is no graphical interface for inspecting memory and relationships.
+- This version is intended for a few agents or a small village.
+- Emergent behavior is not guaranteed and should be measured through logs and saved state.
 
-As próximas etapas naturais são inventário real, preços e mercado, memória episódica resumida, observação estruturada do entorno, múltiplas aldeias, conflitos e uma entidade customizada com animações próprias.
+Natural next steps include real inventories, prices and a market, summarized episodic memory, structured environmental observation, multiple villages, conflicts, and a custom entity with its own animations.

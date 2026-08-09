@@ -6,7 +6,7 @@ public record AgentPlan(Role role, String goal, String speech, String meme, bool
     public AgentPlan {
         role = role == null ? Role.EXPLORER : role;
         goal = clean(goal, role.defaultGoal(), 120);
-        speech = clean(speech, "Estou observando a aldeia.", 180);
+        speech = clean(speech, "I am observing the village.", 180);
         meme = clean(meme, "community", 32);
     }
 

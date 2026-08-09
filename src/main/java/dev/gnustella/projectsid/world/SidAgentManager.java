@@ -86,9 +86,9 @@ public final class SidAgentManager {
         savedData.setDirty();
 
         if (state.ticks() % 600 == 0 && !profiles.isEmpty()) {
-            broadcast(server, "A assembleia de " + profiles.size() + " agentes registrou "
-                    + state.memeCount("assembly") + " reuniões, tesouro " + state.treasury()
-                    + " e imposto " + state.taxRate() + "%.");
+            broadcast(server, "The assembly of " + profiles.size() + " agents recorded "
+                    + state.memeCount("assembly") + " meetings, treasury " + state.treasury()
+                    + ", and tax " + state.taxRate() + "%.");
         }
     }
 
@@ -153,14 +153,14 @@ public final class SidAgentManager {
         String proposal = state.activeProposal()
                 .map(active -> "#" + active.id() + " (" + active.votesFor() + "/"
                         + active.votesCast() + ")")
-                .orElse("nenhuma");
-        return "agentes=" + state.agents().size()
-                + ", ativo=" + state.running()
-                + ", imposto=" + state.taxRate() + "%"
-                + ", tesouro=" + state.treasury()
-                + ", convertidos=" + state.convertedCount()
+                .orElse("none");
+        return "agents=" + state.agents().size()
+                + ", active=" + state.running()
+                + ", tax=" + state.taxRate() + "%"
+                + ", treasury=" + state.treasury()
+                + ", converted=" + state.convertedCount()
                 + ", memes=" + state.memes().size()
-                + ", proposta=" + proposal;
+                + ", proposal=" + proposal;
     }
 
     private static void think(MinecraftServer server, SidSavedData savedData, Villager villager,
@@ -274,8 +274,8 @@ public final class SidAgentManager {
         SocietyEngine.recordMeme(state, "faith");
         AgentProfile candidate = nearestUnconverted(villager, state);
         if (candidate != null && SocietyEngine.exposeToReligion(state, candidate.id())) {
-            broadcast(server, profile.name() + " pregou sobre o Monstro de Espaguete e "
-                    + candidate.name() + " foi convertido.");
+            broadcast(server, profile.name() + " preached about the Spaghetti Monster, and "
+                    + candidate.name() + " was converted.");
         }
         walkToRandom(villager, 5, 0.65D, state.ticks() + 71);
     }
@@ -318,8 +318,8 @@ public final class SidAgentManager {
                 if (targetRate != state.taxRate()
                         && SocietyEngine.proposeTaxChange(state, organizer.id(), targetRate,
                         state.ticks()).isPresent()) {
-                    broadcast(server, organizer.name() + " apresentou uma proposta para alterar o imposto para "
-                            + targetRate + "%. Os agentes irão votar.");
+                    broadcast(server, organizer.name() + " proposed changing the tax to "
+                            + targetRate + "%. Agents will vote.");
                 }
             }
         }
@@ -336,12 +336,12 @@ public final class SidAgentManager {
                         state, profile.id(), support);
                 progressed = true;
                 if (result == SocietyEngine.VoteResult.PASSED) {
-                    broadcast(server, "A proposta #" + proposal.id() + " foi aprovada por maioria. "
-                            + "Novo imposto: " + state.taxRate() + "%.");
+                    broadcast(server, "Proposal #" + proposal.id() + " passed by majority. "
+                            + "New tax: " + state.taxRate() + "%.");
                     break;
                 }
                 if (result == SocietyEngine.VoteResult.REJECTED) {
-                    broadcast(server, "A proposta #" + proposal.id() + " foi rejeitada pela assembleia.");
+                    broadcast(server, "Proposal #" + proposal.id() + " was rejected by the assembly.");
                     break;
                 }
             }
@@ -429,7 +429,7 @@ public final class SidAgentManager {
     }
 
     private static String speech(AgentProfile profile) {
-        return profile.name() + " pensa em " + LAST_SPEECH.getOrDefault(profile.id(), profile.goal()) + ".";
+        return profile.name() + " is thinking about " + LAST_SPEECH.getOrDefault(profile.id(), profile.goal()) + ".";
     }
 
     private static void broadcast(MinecraftServer server, String message) {

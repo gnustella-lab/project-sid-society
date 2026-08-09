@@ -3,14 +3,14 @@ package dev.gnustella.projectsid.sim;
 import java.util.Locale;
 
 public enum Role {
-    FARMER("Fazendeiro", "cultivar alimentos e cuidar dos animais"),
-    MINER("Minerador", "procurar minério e manter a infraestrutura subterrânea"),
-    BUILDER("Construtor", "erguer estruturas úteis para a comunidade"),
-    TRADER("Comerciante", "conectar pessoas e facilitar trocas"),
-    GUARD("Guardião", "proteger a aldeia e observar ameaças"),
-    EXPLORER("Explorador", "mapear o território e encontrar recursos"),
-    PRIEST("Sacerdote", "compartilhar crenças e rituais comunitários"),
-    ORGANIZER("Organizador", "propor leis, reuniões e projetos coletivos");
+    FARMER("Farmer", "grow food and care for animals"),
+    MINER("Miner", "search for ore and maintain underground infrastructure"),
+    BUILDER("Builder", "build useful structures for the community"),
+    TRADER("Trader", "connect people and facilitate trades"),
+    GUARD("Guard", "protect the village and watch for threats"),
+    EXPLORER("Explorer", "map the territory and find resources"),
+    PRIEST("Priest", "share beliefs and community rituals"),
+    ORGANIZER("Organizer", "propose laws, meetings, and community projects");
 
     private final String displayName;
     private final String defaultGoal;

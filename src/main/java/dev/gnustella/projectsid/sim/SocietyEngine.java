@@ -26,7 +26,7 @@ public final class SocietyEngine {
     public static void setTaxRate(SocietyState state, int requestedRate) {
         int rate = Math.max(0, Math.min(100, requestedRate));
         state.setTaxRateInternal(rate);
-        state.setConstitutionInternal("A aldeia compartilha recursos e aplica imposto de " + rate + "%.");
+        state.setConstitutionInternal("The village shares resources and applies a " + rate + "% tax.");
         state.clearActiveProposalInternal();
     }
 
@@ -40,7 +40,7 @@ public final class SocietyEngine {
         GovernanceProposal proposal = new GovernanceProposal(
                 state.allocateProposalId(),
                 proposerId,
-                "Alterar imposto comunitário para " + rate + "%",
+                "Change the community tax to " + rate + "%",
                 rate,
                 tick);
         state.setActiveProposalInternal(proposal);
@@ -93,25 +93,25 @@ public final class SocietyEngine {
 
     public static Role chooseRole(AgentProfile profile, SocietyState state) {
         String personality = profile.personality().toLowerCase(Locale.ROOT);
-        if (containsAny(personality, "min", "ore", "cave", "cavern", "ferro", "carvão", "coal")) {
+        if (containsAny(personality, "min", "ore", "cave", "cavern", "iron", "coal")) {
             return Role.MINER;
         }
-        if (containsAny(personality, "farm", "crop", "animal", "crops", "semente", "plant")) {
+        if (containsAny(personality, "farm", "crop", "animal", "crops", "seed", "plant")) {
             return Role.FARMER;
         }
-        if (containsAny(personality, "build", "construction", "architecture", "constru", "bridge")) {
+        if (containsAny(personality, "build", "construction", "architecture", "bridge")) {
             return Role.BUILDER;
         }
-        if (containsAny(personality, "trade", "market", "merchant", "comer", "troca")) {
+        if (containsAny(personality, "trade", "market", "merchant", "commerce")) {
             return Role.TRADER;
         }
-        if (containsAny(personality, "guard", "protect", "defend", "guarda", "prote")) {
+        if (containsAny(personality, "guard", "protect", "defend")) {
             return Role.GUARD;
         }
-        if (containsAny(personality, "priest", "faith", "relig", "sacerd", "fé")) {
+        if (containsAny(personality, "priest", "faith", "relig")) {
             return Role.PRIEST;
         }
-        if (containsAny(personality, "organ", "law", "vote", "leader", "lei", "voto")) {
+        if (containsAny(personality, "organ", "law", "vote", "leader")) {
             return Role.ORGANIZER;
         }
         Role[] roles = Role.values();
@@ -128,7 +128,7 @@ public final class SocietyEngine {
         if (state == null || rawTopic == null) {
             return;
         }
-        String topic = rawTopic.trim().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9À-ÿ _-]", "");
+        String topic = rawTopic.trim().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9 _-]", "");
         topic = topic.replaceAll("\\s+", " ");
         if (!topic.isBlank()) {
             state.incrementMeme(topic.substring(0, Math.min(32, topic.length())));
