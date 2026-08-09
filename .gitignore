@@ -1,0 +1,19 @@
+# ForgeGradle and generated build output
+.gradle/
+build/
+out/
+run/
+graphify-out/
+logs/
+*.log
+*.log.gz
+projectsid-*-source.zip
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Local OS/editor noise
+.DS_Store
+*.swp
