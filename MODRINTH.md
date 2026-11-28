@@ -4,7 +4,7 @@
 
 **Project Sid Society**
 
-**Release:** 0.2.1
+**Release:** 0.3.0
 
 ## Short summary
 
@@ -14,7 +14,7 @@ Build a persistent multi-agent society in Minecraft with autonomous villagers, s
 
 # Project Sid Society
 
-**Project Sid Society** is an experimental multi-agent society simulator for Minecraft 1.20.1. Release 0.2.1 turns persistent villagers into autonomous members of a small community with roles, goals, relationships, culture, taxation, assembly proposals, majority voting, and optional language-model planning, with hardened save validation and server execution boundaries.
+**Project Sid Society** is an experimental multi-agent society simulator for Minecraft 26.3. Release 0.3.0 turns persistent villagers into autonomous members of a small community with roles, goals, relationships, culture, taxation, assembly proposals, majority voting, and optional language-model planning, with hardened save validation and server execution boundaries.
 
 This mod is inspired by the ideas explored in **Project Sid: Many-agent simulations toward AI civilization**. It is an intentionally small and observable MVP, designed as a playable laboratory rather than a claim of a fully emergent civilization at 500 or 1,000-agent scale.
 
@@ -50,11 +50,11 @@ Agents keep their UUID, name, personality, role, goal, relationships, contributi
 - Optional OpenAI-compatible planner using asynchronous HTTP requests.
 - Deterministic local fallback that works without an API key or internet access.
 - JUnit tests for the social simulation core.
-- Forge GameTests for actual mod loading, agent spawning, persistence, and tax collection.
+- NeoForge GameTests for actual mod loading, agent spawning, persistence, and tax collection.
 
 ## Quick start
 
-1. Install **Minecraft 1.20.1** with **Forge 47.4.22**.
+1. Install **Minecraft 26.3** with **NeoForge 26.3.0.118** (or a newer 26.3.x build).
 2. Put the mod jar in the `mods` folder.
 3. Start a world and make sure you have operator permissions.
 4. Run:
@@ -115,7 +115,7 @@ If authentication is needed, provide the token through the `SID_API_KEY` environ
 Project Sid Society separates simulation rules from Minecraft world integration:
 
 - plain Java classes model roles, profiles, relationships, taxation, and culture;
-- a Forge server manager applies completed decisions on the server thread;
+- a NeoForge server manager applies completed decisions on the server thread;
 - `SavedData` keeps the social state persistent;
 - planners are treated as untrusted sources of bounded decisions;
 - world mutation stays synchronous and validated.
@@ -128,9 +128,9 @@ The next planned directions are real inventories and prices, episodic memory, mu
 
 ## Requirements
 
-- Minecraft 1.20.1
-- Forge 47.4.22 or a compatible Forge 47.x build
-- Java 17
+- Minecraft 26.3
+- NeoForge 26.3.0.118 or a compatible 26.3.x build
+- Java 25
 - The same mod jar on the client and server for multiplayer play
 
 ## License and attribution

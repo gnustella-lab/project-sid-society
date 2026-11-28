@@ -5,17 +5,31 @@ import dev.gnustella.projectsid.sim.Role;
 import dev.gnustella.projectsid.world.SidAgentManager;
 import dev.gnustella.projectsid.world.SidSavedData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraft.world.entity.Entity;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-@GameTestHolder(ProjectSidMod.MODID)
+import java.util.function.Consumer;
+
 public final class SidGameTests {
+    public static final DeferredRegister<Consumer<GameTestHelper>> TEST_FUNCTIONS =
+            DeferredRegister.create(BuiltInRegistries.TEST_FUNCTION, ProjectSidMod.MODID);
+
+    public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPAWN_TEST =
+            TEST_FUNCTIONS.register("agent_spawn_registered_and_tagged",
+                    () -> SidGameTests::agentSpawnIsRegisteredAndTagged);
+    public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> TAX_TEST =
+            TEST_FUNCTIONS.register("active_society_collects_tax",
+                    () -> SidGameTests::activeSocietyCollectsTax);
+    public static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GOVERNANCE_TEST =
+            TEST_FUNCTIONS.register("organizer_creates_autonomous_tax_proposal",
+                    () -> SidGameTests::organizerCreatesAutonomousTaxProposal);
+
     private SidGameTests() {
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
     public static void agentSpawnIsRegisteredAndTagged(GameTestHelper helper) {
         BlockPos spawnPosition = helper.absolutePos(new BlockPos(1, 1, 1));
         var profile = SidAgentManager.spawnAgent(helper.getLevel(), spawnPosition,
@@ -24,7 +38,7 @@ public final class SidGameTests {
 
         Entity entity = helper.getLevel().getEntity(profile.orElseThrow().id());
         helper.assertTrue(entity != null, "spawned agent entity should be present");
-        helper.assertTrue(entity.getPersistentData().getBoolean(ProjectSidMod.AGENT_TAG),
+        helper.assertTrue(entity.getPersistentData().getBooleanOr(ProjectSidMod.AGENT_TAG, false),
                 "spawned entity must carry Project Sid tag");
         helper.assertTrue(SidSavedData.get(helper.getLevel()).state().agents()
                         .containsKey(profile.orElseThrow().id()),
@@ -32,7 +46,6 @@ public final class SidGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 220)
     public static void activeSocietyCollectsTax(GameTestHelper helper) {
         BlockPos spawnPosition = helper.absolutePos(new BlockPos(1, 1, 1));
         var profile = SidAgentManager.spawnAgent(helper.getLevel(), spawnPosition,
@@ -50,7 +63,6 @@ public final class SidGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 760)
     public static void organizerCreatesAutonomousTaxProposal(GameTestHelper helper) {
         SidAgentManager.removeAllAgents(helper.getLevel());
         BlockPos first = helper.absolutePos(new BlockPos(1, 1, 1));

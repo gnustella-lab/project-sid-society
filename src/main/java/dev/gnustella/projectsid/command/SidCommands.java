@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import dev.gnustella.projectsid.ProjectSidMod;
 import dev.gnustella.projectsid.sim.AgentProfile;
 import dev.gnustella.projectsid.sim.GovernanceProposal;
 import dev.gnustella.projectsid.sim.Role;
@@ -18,12 +17,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import java.util.ArrayList;
-import java.util.List;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public final class SidCommands {
     private SidCommands() {
@@ -93,7 +91,8 @@ public final class SidCommands {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> admin(LiteralArgumentBuilder<CommandSourceStack> command) {
-        return command.requires(source -> source.hasPermission(2));
+        return command.requires(source -> source.permissions()
+                .hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)));
     }
 
     private static int status(CommandSourceStack source) {
@@ -152,7 +151,7 @@ public final class SidCommands {
             source.sendFailure(Component.literal("This command must be run by a player."));
             return 0;
         }
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         if (level.dimension() != Level.OVERWORLD) {
             source.sendFailure(Component.literal("The global society uses the Overworld. Run /sid seed there."));
             return 0;
@@ -195,12 +194,12 @@ public final class SidCommands {
             source.sendFailure(Component.literal("This command must be run by a player."));
             return 0;
         }
-        if (player.serverLevel().dimension() != Level.OVERWORLD) {
+        if (player.level().dimension() != Level.OVERWORLD) {
             source.sendFailure(Component.literal("The global society uses the Overworld. Run /sid spawn there."));
             return 0;
         }
         Role role = roleName == null ? null : Role.fromName(roleName);
-        return SidAgentManager.spawnAgent(player.serverLevel(), player.blockPosition(), name,
+        return SidAgentManager.spawnAgent(player.level(), player.blockPosition(), name,
                         role == null ? "curious and social" : role.defaultGoal(), role)
                 .map(profile -> {
                     source.sendSuccess(() -> Component.literal("[Project Sid] " + profile.name()

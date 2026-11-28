@@ -16,9 +16,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -26,8 +29,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,10 +57,8 @@ public final class SidAgentManager {
     }
 
     @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
-            tick(event.getServer());
-        }
+    public static void onServerTickEnd(ServerTickEvent.Post event) {
+        tick(event.getServer());
     }
 
     public static void tick(MinecraftServer server) {
@@ -99,13 +100,13 @@ public final class SidAgentManager {
         }
         SidSavedData savedData = SidSavedData.get(level);
         SocietyState state = savedData.state();
-        Villager villager = EntityType.VILLAGER.create(level);
+        Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
         if (villager == null) {
             return Optional.empty();
         }
 
         BlockPos safePosition = position.above();
-        villager.moveTo(safePosition.getX() + 0.5D, safePosition.getY(), safePosition.getZ() + 0.5D,
+        villager.snapTo(safePosition.getX() + 0.5D, safePosition.getY(), safePosition.getZ() + 0.5D,
                 0.0F, 0.0F);
         villager.setPersistenceRequired();
         villager.setCustomNameVisible(true);
@@ -222,7 +223,7 @@ public final class SidAgentManager {
     private static void actFarmer(SidSavedData savedData, Villager villager, AgentProfile profile) {
         if (harvestNearby(villager, 8)) {
             SocietyEngine.recordMeme(savedData.state(), "harvest");
-            villager.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            villager.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
         } else {
             walkToRandom(villager, 8, 0.7D, savedData.state().ticks());
         }
@@ -231,7 +232,7 @@ public final class SidAgentManager {
     private static void actMiner(SidSavedData savedData, Villager villager, AgentProfile profile) {
         if (mineNearby(villager, 6)) {
             SocietyEngine.recordMeme(savedData.state(), "ore");
-            villager.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            villager.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
         } else {
             walkToRandom(villager, 7, 0.65D, savedData.state().ticks() + 13);
         }
@@ -244,7 +245,7 @@ public final class SidAgentManager {
                 && villager.level().getBlockState(base).isFaceSturdy(villager.level(), base, Direction.UP)) {
             if (villager.level().setBlock(torchPos, Blocks.TORCH.defaultBlockState(), 3)) {
                 SocietyEngine.recordMeme(savedData.state(), "building");
-                villager.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                villager.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
             } else {
                 walkToRandom(villager, 6, 0.65D, savedData.state().ticks() + 29);
             }
@@ -290,7 +291,7 @@ public final class SidAgentManager {
         AABB area = villager.getBoundingBox().inflate(SOCIAL_RADIUS);
         List<Villager> nearby = villager.level().getEntitiesOfClass(Villager.class, area,
                 other -> other != villager
-                        && other.getPersistentData().getBoolean(ProjectSidMod.AGENT_TAG));
+                        && other.getPersistentData().getBooleanOr(ProjectSidMod.AGENT_TAG, false));
         for (Villager other : nearby) {
             AgentProfile otherProfile = state.agents().get(other.getUUID());
             if (otherProfile == null) {
@@ -406,7 +407,7 @@ public final class SidAgentManager {
         AABB area = villager.getBoundingBox().inflate(SOCIAL_RADIUS);
         Villager nearest = villager.level().getEntitiesOfClass(Villager.class, area,
                         other -> other != villager
-                                && other.getPersistentData().getBoolean(ProjectSidMod.AGENT_TAG)
+                                && other.getPersistentData().getBooleanOr(ProjectSidMod.AGENT_TAG, false)
                                 && !state.agents().getOrDefault(other.getUUID(),
                                 AgentProfile.create(other.getUUID(), "unknown", "")).converted())
                 .stream().findFirst().orElse(null);

@@ -1,0 +1,8 @@
+{
+  "environment": "minecraft:default",
+  "structure": "projectsid:empty",
+  "max_ticks": 100,
+  "required": true,
+  "type": "minecraft:function",
+  "function": "projectsid:agent_spawn_registered_and_tagged"
+}

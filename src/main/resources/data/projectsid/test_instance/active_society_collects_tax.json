@@ -1,0 +1,8 @@
+{
+  "environment": "minecraft:default",
+  "structure": "projectsid:empty",
+  "max_ticks": 220,
+  "required": true,
+  "type": "minecraft:function",
+  "function": "projectsid:active_society_collects_tax"
+}

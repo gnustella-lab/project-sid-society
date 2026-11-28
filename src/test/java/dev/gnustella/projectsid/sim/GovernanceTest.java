@@ -106,8 +106,8 @@ class GovernanceTest {
                 SocietyEngine.voteOnActiveProposal(state, ADA, true));
 
         CompoundTag serialized = savedData.save(new CompoundTag());
-        CompoundTag proposal = serialized.getCompound("activeProposal");
-        CompoundTag votes = proposal.getCompound("votes");
+        CompoundTag proposal = serialized.getCompoundOrEmpty("activeProposal");
+        CompoundTag votes = proposal.getCompoundOrEmpty("votes");
         votes.putBoolean(UNKNOWN.toString(), true);
         proposal.put("votes", votes);
         serialized.put("activeProposal", proposal);
@@ -124,7 +124,7 @@ class GovernanceTest {
         CompoundTag legacy = new CompoundTag();
         ListTag agents = new ListTag();
         CompoundTag ada = new CompoundTag();
-        ada.putUUID("id", ADA);
+        ada.putString("id", ADA.toString());
         ada.putString("name", "Ada");
         ada.putString("personality", "organizer");
         agents.add(ada);
@@ -132,7 +132,7 @@ class GovernanceTest {
 
         SocietyState restoredLegacy = SidSavedData.load(legacy).state();
         assertTrue(restoredLegacy.activeProposal().isEmpty());
-        assertEquals(2, SidSavedData.load(legacy).save(new CompoundTag()).getInt("schemaVersion"));
+        assertEquals(2, SidSavedData.load(legacy).save(new CompoundTag()).getIntOr("schemaVersion", 0));
 
         CompoundTag future = new CompoundTag();
         future.putInt("schemaVersion", 99);

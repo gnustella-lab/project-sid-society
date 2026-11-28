@@ -1,10 +1,10 @@
 # Project Sid Society
 
-**Current version:** 0.2.1
+**Current version:** 0.3.0 (Minecraft 26.3)
 
-A playable MVP inspired by Project Sid, built for **Minecraft 1.20.1 + Forge 47.4.22 + Java 17**.
+A playable MVP inspired by Project Sid, built for **Minecraft 26.3 + NeoForge 26.3.0.118 + Java 25**.
 
-This mod turns vanilla villagers into persistent agents in a small society. It does not attempt to reproduce the original project's scale of 500 or 1,000 agents. Version 0.2.1 focuses on a small, observable, testable laboratory inside Minecraft, with autonomous tax proposals and hardened persistence and server execution.
+This mod turns vanilla villagers into persistent agents in a small society. It does not attempt to reproduce the original project's scale of 500 or 1,000 agents. Version 0.3.0 focuses on a small, observable, testable laboratory inside Minecraft, with autonomous tax proposals and hardened persistence and server execution.
 
 ## What already works
 
@@ -12,7 +12,7 @@ This mod turns vanilla villagers into persistent agents in a small society. It d
 - Names, personalities, goals, and social roles.
 - Farmer, miner, builder, trader, guard, explorer, priest, and organizer roles.
 - Personality-based role selection with a deterministic fallback.
-- Periodic decisions in `ServerTickEvent`.
+- Periodic decisions in the NeoForge `ServerTickEvent`.
 - World navigation.
 - Harvesting mature crops.
 - Simple nearby coal and iron mining.
@@ -31,8 +31,9 @@ This mod turns vanilla villagers into persistent agents in a small society. It d
 
 ## Building
 
+Requires **Java 25** (Minecraft 26.3 and NeoForge 26.3 require it).
+
 ```bash
-cd /home/mello/project-sid-mod
 ./gradlew test
 ./gradlew build
 ```
@@ -40,8 +41,10 @@ cd /home/mello/project-sid-mod
 The artifact is written to:
 
 ```text
-build/libs/projectsid-0.2.1.jar
+build/libs/projectsid-0.3.0.jar
 ```
+
+The same build and tests run automatically in GitHub Actions on every push and pull request to `main`. Pushing a `v*` tag builds the mod and creates a GitHub release with the jar attached.
 
 To test with the development client:
 
@@ -49,7 +52,7 @@ To test with the development client:
 ./gradlew runClient
 ```
 
-To run the Forge GameTests:
+To run the NeoForge GameTests:
 
 ```bash
 ./gradlew runGameTestServer
@@ -57,7 +60,7 @@ To run the Forge GameTests:
 
 ## In-game usage
 
-Install Forge 1.20.1 on the client or server and copy the jar to the `mods` folder.
+Install NeoForge 26.3 on the client or server and copy the jar to the `mods` folder.
 
 Then, with operator permission:
 
@@ -125,7 +128,7 @@ Responses arrive outside the server thread and are applied on the next tick. The
 ## Architecture
 
 ```text
-Forge ServerTickEvent
+NeoForge ServerTickEvent
         |
         v
 SidAgentManager

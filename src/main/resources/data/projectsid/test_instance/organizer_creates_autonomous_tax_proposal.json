@@ -1,0 +1,8 @@
+{
+  "environment": "minecraft:default",
+  "structure": "projectsid:empty",
+  "max_ticks": 760,
+  "required": true,
+  "type": "minecraft:function",
+  "function": "projectsid:organizer_creates_autonomous_tax_proposal"
+}

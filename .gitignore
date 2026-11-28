@@ -1,4 +1,4 @@
-# ForgeGradle and generated build output
+# Gradle/ModDevGradle and generated build output
 .gradle/
 build/
 out/
